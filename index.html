@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SkipSlim — Программа похудения дома</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="onboarding-screen">
+  <div class="ob-bg"></div>
+  <div class="ob-content">
+    <div class="ob-logo">🪢</div>
+    <h1 class="ob-title" data-i18n="ob.title">SkipSlim</h1>
+    <p class="ob-sub" data-i18n="ob.subtitle">Похудение дома со скакалкой</p>
+    <div class="ob-steps">
+      <div class="ob-step active" data-step="0">
+        <div class="ob-step-icon">✨</div>
+        <h2 data-i18n="ob.step1.title">Привет, красотка!</h2>
+        <p data-i18n="ob.step1.text">Твоя 4-недельная программа похудения дома. Только скакалка и сила воли.</p>
+      </div>
+      <div class="ob-step" data-step="1">
+        <div class="ob-step-icon">🎯</div>
+        <h2 data-i18n="ob.step2.title">Как это работает</h2>
+        <p data-i18n="ob.step2.text">Ежедневные тренировки 20–30 минут. Прогрессия нагрузки каждую неделю. Результат — через 4 недели.</p>
+      </div>
+      <div class="ob-step" data-step="2">
+        <div class="ob-step-icon">💪</div>
+        <h2 data-i18n="ob.step3.title">Ты готова?</h2>
+        <p data-i18n="ob.step3.text">Трекер дней, таймер, статистика — всё в одном месте. Начнём вместе!</p>
+      </div>
+    </div>
+    <div class="ob-dots">
+      <span class="ob-dot active"></span>
+      <span class="ob-dot"></span>
+      <span class="ob-dot"></span>
+    </div>
+    <button class="ob-btn" id="ob-next-btn" data-i18n="ob.btn.next">Далее</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+  <!-- DESKTOP NAV -->
+  <nav class="desktop-nav">
+    <div class="nav-brand">
+      <span class="nav-logo">🪢</span>
+      <span class="nav-name">SkipSlim</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-section="home" data-i18n="nav.home">Главная</a>
+      <a href="#" class="nav-link" data-section="program" data-i18n="nav.program">Программа</a>
+      <a href="#" class="nav-link" data-section="timer" data-i18n="nav.timer">Таймер</a>
+      <a href="#" class="nav-link" data-section="calendar" data-i18n="nav.calendar">Календарь</a>
+      <a href="#" class="nav-link" data-section="progress" data-i18n="nav.progress">Прогресс</a>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="kz">KZ</button>
+    </div>
+    <button class="nav-reset" id="reset-btn-desk" data-i18n="nav.reset">Сбросить</button>
+  </nav>
+
+  <!-- SECTIONS WRAPPER -->
+  <main class="main-content">
+
+    <!-- HOME SECTION -->
+    <section class="section active" id="section-home">
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="hero-orb o1"></div>
+          <div class="hero-orb o2"></div>
+          <div class="hero-orb o3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge" data-i18n="hero.badge">4-недельная программа</div>
+          <h1 class="hero-title" data-i18n="hero.title">Программа<br/><em>похудения дома</em></h1>
+          <p class="hero-sub" data-i18n="hero.subtitle">Тренировки со скакалкой и своим весом · Без зала · Дома</p>
+          <div class="hero-stats-row">
+            <div class="hero-stat"><span class="hs-num" id="hero-done">0</span><span class="hs-label" data-i18n="hero.done">выполнено</span></div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat"><span class="hs-num" id="hero-streak">0</span><span class="hs-label" data-i18n="hero.streak">дней подряд</span></div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat"><span class="hs-num" id="hero-week">1</span><span class="hs-label" data-i18n="hero.week">неделя</span></div>
+          </div>
+          <button class="btn-primary hero-cta" id="start-today-btn" data-i18n="hero.cta">Начать сегодня</button>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-float">
+            <div class="hcf-icon">🔥</div>
+            <div>
+              <div class="hcf-title" data-i18n="today.label">Сегодня</div>
+              <div class="hcf-sub" id="today-status-hero">Тренировка не выполнена</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TODAY BLOCK -->
+      <div class="today-block glass-card" id="today-block">
+        <div class="tb-header">
+          <div class="tb-left">
+            <div class="tb-label" data-i18n="today.label">Сегодняшняя тренировка</div>
+            <div class="tb-date" id="today-date-label"></div>
+          </div>
+          <div class="tb-status-badge" id="today-badge">Не выполнено</div>
+        </div>
+        <div class="tb-week-label" id="tb-week-name">Неделя 1 · Начало пути</div>
+        <div class="tb-exercises" id="today-exercises-list"></div>
+        <div class="tb-actions">
+          <button class="btn-primary" id="open-timer-btn" data-i18n="today.btn.timer">🕐 Открыть таймер</button>
+          <button class="btn-secondary" id="mark-done-today-btn" data-i18n="today.btn.mark">✓ Отметить выполнено</button>
+        </div>
+      </div>
+
+      <!-- MISSED DAYS ALERT -->
+      <div class="missed-alert glass-card" id="missed-alert" style="display:none">
+        <div class="ma-icon">⚠️</div>
+        <div class="ma-text">
+          <div class="ma-title" id="ma-title" data-i18n="missed.title">Ты пропустила 0 дней</div>
+          <div class="ma-sub" data-i18n="missed.sub">Главное — вернуться! Даже один пропуск — это не конец.</div>
+        </div>
+        <button class="btn-primary ma-btn" data-section="program" data-i18n="missed.btn">Продолжить</button>
+      </div>
+
+      <!-- MOTIVATION -->
+      <div class="motivation-block glass-card">
+        <div class="moti-quote" id="moti-quote">"Ты справишься!"</div>
+        <div class="moti-author">· SkipSlim</div>
+      </div>
+
+      <!-- JOURNEY PREVIEW -->
+      <div class="journey-block">
+        <h2 class="section-title" data-i18n="journey.title">Твой путь за 4 недели</h2>
+        <div class="journey-cards">
+          <div class="jc" data-w="0"><div class="jc-num">1</div><div class="jc-label" data-i18n="journey.week1">Старт</div><div class="jc-desc" data-i18n="journey.week1.desc">Разгон</div></div>
+          <div class="jc-arrow">→</div>
+          <div class="jc" data-w="1"><div class="jc-num">2</div><div class="jc-label" data-i18n="journey.week2">Ускорение</div><div class="jc-desc" data-i18n="journey.week2.desc">Привычка</div></div>
+          <div class="jc-arrow">→</div>
+          <div class="jc" data-w="2"><div class="jc-num">3</div><div class="jc-label" data-i18n="journey.week3">Темп</div><div class="jc-desc" data-i18n="journey.week3.desc">Сила</div></div>
+          <div class="jc-arrow">→</div>
+          <div class="jc" data-w="3"><div class="jc-num">4</div><div class="jc-label" data-i18n="journey.week4">Финал</div><div class="jc-desc" data-i18n="journey.week4.desc">Результат</div></div>
+        </div>
+      </div>
+
+      <!-- BADGES -->
+      <div class="badges-block">
+        <h2 class="section-title" data-i18n="badges.title">Достижения</h2>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROGRAM SECTION -->
+    <section class="section" id="section-program">
+      <div class="section-header">
+        <h2 class="page-title" data-i18n="program.title">Программа</h2>
+        <p class="page-sub" data-i18n="program.subtitle">4 недели · Прогрессия нагрузки</p>
+      </div>
+      <div class="weeks-grid" id="weeks-grid"></div>
+    </section>
+
+    <!-- TIMER SECTION -->
+    <section class="section" id="section-timer">
+      <div class="section-header">
+        <h2 class="page-title" data-i18n="timer.title">Таймер</h2>
+        <p class="page-sub" data-i18n="timer.subtitle">Интервальный тренировочный таймер</p>
+      </div>
+      <div class="timer-wrapper">
+        <div class="timer-week-select glass-card">
+          <label class="tws-label" data-i18n="timer.select">Выбери неделю:</label>
+          <div class="tws-btns" id="timer-week-btns">
+            <button class="twb active" data-w="0"><span data-i18n="timer.week">Нед.</span> 1</button>
+            <button class="twb" data-w="1"><span data-i18n="timer.week">Нед.</span> 2</button>
+            <button class="twb" data-w="2"><span data-i18n="timer.week">Нед.</span> 3</button>
+            <button class="twb" data-w="3"><span data-i18n="timer.week">Нед.</span> 4</button>
+          </div>
+        </div>
+
+        <div class="timer-card glass-card">
+          <div class="timer-exercise-label" id="timer-ex-label" data-i18n="timer.ready">Готова к тренировке?</div>
+          <div class="timer-phase-badge" id="timer-phase" data-i18n="timer.work">Работа</div>
+          <div class="timer-circle">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <circle class="tc-bg" cx="100" cy="100" r="88"/>
+              <circle class="tc-prog" id="tc-prog" cx="100" cy="100" r="88"/>
+            </svg>
+            <div class="timer-digits" id="timer-digits">00:00</div>
+          </div>
+          <div class="timer-round-info">
+            <span id="timer-round-label"><span data-i18n="timer.round">Раунд</span> 1 / 5</span>
+          </div>
+          <div class="timer-controls">
+            <button class="tcb tcb-reset" id="tcb-reset">↺</button>
+            <button class="tcb tcb-play" id="tcb-play">▶</button>
+            <button class="tcb tcb-skip" id="tcb-skip">⏭</button>
+          </div>
+        </div>
+
+        <div class="timer-queue glass-card" id="timer-queue">
+          <div class="tq-title" data-i18n="timer.queue.title">Очередь упражнений</div>
+          <div class="tq-list" id="tq-list"></div>
+        </div>
+
+        <button class="btn-primary timer-done-btn" id="timer-done-btn" data-i18n="timer.btn.done">✓ Тренировка завершена!</button>
+      </div>
+    </section>
+
+    <!-- CALENDAR SECTION -->
+    <section class="section" id="section-calendar">
+      <div class="section-header">
+        <h2 class="page-title" data-i18n="calendar.title">Календарь</h2>
+        <p class="page-sub" data-i18n="calendar.subtitle">История активности</p>
+      </div>
+      <div class="calendar-wrapper">
+        <div class="cal-stats-row">
+          <div class="cal-stat glass-card"><div class="cs-icon">🔥</div><div class="cs-val" id="cal-streak">0</div><div class="cs-label" data-i18n="cal.streak">серия</div></div>
+          <div class="cal-stat glass-card"><div class="cs-icon">✅</div><div class="cs-val" id="cal-done">0</div><div class="cs-label" data-i18n="cal.done">выполнено</div></div>
+          <div class="cal-stat glass-card"><div class="cs-icon">❌</div><div class="cs-val" id="cal-missed">0</div><div class="cs-label" data-i18n="cal.missed">пропущено</div></div>
+          <div class="cal-stat glass-card"><div class="cs-icon">📊</div><div class="cs-val" id="cal-percent">0%</div><div class="cs-label" data-i18n="cal.percent">план</div></div>
+        </div>
+        <div class="cal-grid-card glass-card">
+          <div class="cal-legend">
+            <span class="cl-item"><span class="cl-dot done"></span><span data-i18n="cal.legend.done">Выполнено</span></span>
+            <span class="cl-item"><span class="cl-dot missed"></span><span data-i18n="cal.legend.missed">Пропущено</span></span>
+            <span class="cl-item"><span class="cl-dot today"></span><span data-i18n="cal.legend.today">Сегодня</span></span>
+            <span class="cl-item"><span class="cl-dot rest"></span><span data-i18n="cal.legend.rest">Отдых</span></span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <div class="cal-activity glass-card">
+          <div class="ca-title" data-i18n="cal.activity">Активность (28 дней)</div>
+          <div class="activity-grid" id="activity-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section class="section" id="section-progress">
+      <div class="section-header">
+        <h2 class="page-title" data-i18n="progress.title">Прогресс</h2>
+        <p class="page-sub" data-i18n="progress.subtitle">Твои результаты</p>
+      </div>
+      <div class="progress-wrapper">
+        <div class="prog-main glass-card">
+          <div class="pm-label" data-i18n="progress.total">Общий прогресс программы</div>
+          <div class="pm-percent" id="prog-total-pct">0%</div>
+          <div class="prog-bar-wrap">
+            <div class="prog-bar-fill" id="prog-bar-fill" style="width:0%"></div>
+          </div>
+          <div class="pm-sub" id="prog-remaining"></div>
+        </div>
+        <div class="prog-cards-grid">
+          <div class="prog-mini glass-card"><div class="pmc-icon">💪</div><div class="pmc-val" id="prog-done-count">0</div><div class="pmc-label" data-i18n="progress.workouts">тренировок</div></div>
+          <div class="prog-mini glass-card"><div class="pmc-icon">🔥</div><div class="pmc-val" id="prog-streak">0</div><div class="pmc-label" data-i18n="progress.streak">дней подряд</div></div>
+          <div class="prog-mini glass-card"><div class="pmc-icon">📅</div><div class="pmc-val" id="prog-week-num">1</div><div class="pmc-label" data-i18n="progress.week">неделя</div></div>
+          <div class="prog-mini glass-card"><div class="pmc-icon">❌</div><div class="pmc-val" id="prog-missed">0</div><div class="pmc-label" data-i18n="progress.missed">пропусков</div></div>
+        </div>
+        <div class="weeks-progress glass-card">
+          <div class="wp-title" data-i18n="progress.weeks">Прогресс по неделям</div>
+          <div id="weeks-prog-list"></div>
+        </div>
+        <div class="prog-tips glass-card">
+          <div class="pt-title" data-i18n="progress.tips.title">💡 Советы перед тренировкой</div>
+          <ul class="pt-list">
+            <li data-i18n="progress.tips.1">Разомнись 2–3 минуты перед началом</li>
+            <li data-i18n="progress.tips.2">Пей воду каждые 10 минут</li>
+            <li data-i18n="progress.tips.3">Скакалку держи расслабленно</li>
+            <li data-i18n="progress.tips.4">При боли в суставах — уменьши темп</li>
+            <li data-i18n="progress.tips.5">После тренировки потянись 5 минут</li>
+          </ul>
+        </div>
+        <button class="btn-danger" id="reset-btn-prog" data-i18n="progress.reset">🗑 Сбросить весь прогресс</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <a class="mn-item active" data-section="home">
+      <span class="mn-icon">🏠</span>
+      <span class="mn-label" data-i18n="nav.home">Главная</span>
+    </a>
+    <a class="mn-item" data-section="program">
+      <span class="mn-icon">📋</span>
+      <span class="mn-label" data-i18n="nav.program">Программа</span>
+    </a>
+    <a class="mn-item" data-section="timer">
+      <span class="mn-icon mn-center-icon">⏱</span>
+      <span class="mn-label" data-i18n="nav.timer">Таймер</span>
+    </a>
+    <a class="mn-item" data-section="calendar">
+      <span class="mn-icon">📅</span>
+      <span class="mn-label" data-i18n="nav.calendar">Календарь</span>
+    </a>
+    <a class="mn-item" data-section="progress">
+      <span class="mn-icon">📊</span>
+      <span class="mn-label" data-i18n="nav.progress">Прогресс</span>
+    </a>
+    <div class="mn-lang-switch">
+      <button class="lang-btn-mobile active" data-lang="ru">RU</button>
+      <button class="lang-btn-mobile" data-lang="kz">KZ</button>
+    </div>
+  </nav>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal" style="display:none">
+  <div class="modal-card glass-card">
+    <div class="modal-confetti" id="modal-confetti"></div>
+    <div class="modal-icon">🎉</div>
+    <h2 class="modal-title" data-i18n="modal.great">Отлично!</h2>
+    <p class="modal-sub" id="modal-sub-text" data-i18n="modal.workout.done">Тренировка выполнена! Ты молодец!</p>
+    <button class="btn-primary modal-close" id="modal-close-btn" data-i18n="modal.continue">Продолжить</button>
+  </div>
+</div>
+
+<!-- RESET CONFIRM MODAL -->
+<div class="modal-overlay" id="reset-modal" style="display:none">
+  <div class="modal-card glass-card">
+    <div class="modal-icon">⚠️</div>
+    <h2 class="modal-title" data-i18n="modal.reset.title">Сбросить прогресс?</h2>
+    <p class="modal-sub" data-i18n="modal.reset.text">Все данные о тренировках будут удалены. Это нельзя отменить.</p>
+    <div class="modal-btns">
+      <button class="btn-danger" id="confirm-reset-btn" data-i18n="modal.reset.confirm">Сбросить</button>
+      <button class="btn-secondary" id="cancel-reset-btn" data-i18n="modal.reset.cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
